@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Speaker Notes | SPC Lesson 1</title>
+<style>:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:#20242b; background:#f6f8fa;
+  --speech-size:24px;
+  --ink:#20242b; --muted:#525d6b; --blue:#235c7a; --border:#c6cfd7;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,ol {margin:0}
+button,select {font:inherit;color:inherit}
+button,select,a {outline-offset:3px}
+:focus-visible {outline:3px solid #235c7a}
+button {background:#fff;border:1px solid #919daa;border-radius:7px;padding:.45rem .75rem;min-height:42px;cursor:pointer}
+button:hover:not(:disabled) {background:#eef5fa}
+button:disabled {cursor:default;color:#727e88;background:#f1f4f6}
+.mast {position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--border)}
+.mast-inner {max-width:58rem;margin:auto;padding:.7rem clamp(1rem,4vw,2.5rem);display:flex;gap:1rem;justify-content:space-between;align-items:center}
+.brand {display:flex;gap:.7rem;align-items:center}
+.brand p {font-size:.82rem;color:var(--muted)}
+.brand strong {display:block;font-size:1.25rem;letter-spacing:-.03em;line-height:1.2}
+.identity {display:grid;grid-template-columns:repeat(2,1fr);gap:2px;width:1.75rem;height:1.75rem;transform:rotate(-9deg)}
+.identity i {border:1px solid var(--ink)}
+.identity i:nth-child(1) {background:#dceffd;border-radius:70% 68% 12% 65%}
+.identity i:nth-child(2) {background:#fff2be;border-radius:65% 70% 65% 12%}
+.identity i:nth-child(3) {background:#d4f3e5;border-radius:65% 12% 70% 68%}
+.identity i:nth-child(4) {background:#f8dce8;border-radius:12% 65% 68% 70%}
+#status {font-size:.88rem;font-weight:650;line-height:1.25;max-width:52%;color:#625119}
+#status::before {content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;margin-inline-end:.4em}
+#status[data-tone="good"] {color:#245b4a}
+#status[data-tone="manual"] {color:var(--blue)}
+#status[data-tone="error"] {color:#833c5a}
+.paper {max-width:58rem;margin:0 auto;min-height:calc(100vh - 68px);background:#fff;padding:1.1rem clamp(1rem,4vw,2.5rem) 4rem}
+.toolbar,.connection-actions,.text-size {display:flex;align-items:center}
+.toolbar {justify-content:space-between;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}
+.connection-actions {gap:.42rem;flex-wrap:wrap}
+.connection-actions button {font-size:.9rem;font-weight:600}
+.text-size button {border-radius:0;margin-inline-start:-1px;min-width:42px;padding:.4rem .6rem;font-weight:650}
+.text-size button:first-child {border-radius:7px 0 0 7px;margin:0}
+.text-size button:last-child {border-radius:0 7px 7px 0}
+#size-reset {color:var(--muted);font-size:.85rem;font-weight:500}
+#manual-controls {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.9rem 0;border-top:1px solid var(--border)}
+#manual-controls label {font-weight:650}
+#choose-slide {background:white;border:1px solid #919daa;border-radius:6px;min-height:42px;max-width:100%;padding:.35rem .5rem;flex:1 1 13rem}
+#notice {color:var(--muted);background:#f3f6f8;padding:.65rem .8rem;margin:.6rem 0;border-inline-start:3px solid #84949f}
+.slide-heading {padding:1.1rem 0 1.45rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.eyebrow {font-size:.88rem;font-weight:680;color:var(--blue);margin:.1rem 0 .55rem}
+h1,.manual-slide h2 {font-size:clamp(1.65rem,4.3vw,2.6rem);letter-spacing:-.04em;line-height:1.12;overflow-wrap:anywhere}
+.script-section {padding:1.3rem 0 .65rem}
+.script-section h2,.cue h2,.manual-slide h3 {font-size:.95rem;line-height:1.25;letter-spacing:.035em;color:var(--blue);margin-bottom:.65rem}
+.speech,.manual-slide>p:not(.eyebrow) {font-size:var(--speech-size);line-height:1.6;overflow-wrap:anywhere}
+.speech p+p {margin-top:.9em}
+.cue {background:#fff4d0;border-inline-start:4px solid #816722;border-radius:5px;margin-top:1.35rem;padding:.85rem 1rem}
+.cue h2,.cue h3 {color:#604c19;margin-bottom:.3rem}
+.cue p {line-height:1.5;font-size:max(1rem,calc(var(--speech-size) * .8))}
+.manual-slide {padding:2rem 0;border-block-start:1px solid var(--border);scroll-margin-top:5rem}
+.manual-slide h3 {margin-top:1.1rem}
+.transcript-index ol {padding:1.2rem 0;list-style:none}
+a {color:var(--blue)}
+</style></head><body>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><span aria-hidden="true" class="identity"><i></i><i></i><i></i><i></i></span>
+    <div><p>SPC Lesson 1</p><strong>Speaker Notes</strong></div></div>
+  <div id="status" role="status" data-tone="pending" hidden>Connecting</div>
+</div></header>
+<main id="app" class="paper" hidden>
+ <div class="toolbar">
+  <div class="text-size" role="group" aria-label="Reading text size">
+   <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+   <button type="button" id="size-reset" aria-label="Reset text size to 24 pixels" title="Reset text size">24 px</button>
+   <button type="button" id="larger" aria-label="Larger text">A+</button>
+  </div>
+  <div class="connection-actions">
+   <button type="button" id="reconnect">Reconnect</button>
+   <button type="button" id="manual-toggle" aria-expanded="false" aria-controls="manual-controls">Manual reading</button>
+  </div>
+ </div>
+ <div id="manual-controls" hidden><label for="choose-slide">Read slide</label><select id="choose-slide"><option value="title">1. Same model, new path</option><option value="case">2. Inspect the use case</option><option value="dimensions">3. What can the assistant do on its own?</option><option value="authority">4. What could its output affect?</option><option value="package">5. What if the output were importable?</option><option value="approval">6. What would approval trigger?</option><option value="comparison">7. Compare the two workflows</option><option value="lanes">8. Which course lane fits?</option><option value="reasons">9. What is your reason?</option><option value="critical">10. Critical, provisional</option><option value="corrections">11. What does a human click establish?</option><option value="stop-question">12. Where must this process stop?</option><option value="stop">13. Stop before live-use preparation</option><option value="gate">14. What keeps the gate blocked?</option><option value="interface-review">15. What can the fleet interface change?</option><option value="owners">16. Who owns the next decision?</option><option value="reassess">17. When should the team reassess?</option><option value="terminology">18. Read the earlier review labels</option><option value="map">19. Industrial AI Risk Lane Map</option><option value="map-next">20. What the map leaves open</option><option value="case-boundary">21. The case and its boundary</option><option value="capabilities">22. Capability, autonomy, and authority</option><option value="data-effects">23. From data access to operational effects</option><option value="physical-lane">24. An approved route could move a robot near a worker</option><option value="gaps-owner">25. Evidence gaps and accountable ownership</option><option value="gate-safeguard">26. Scope, gate, and safeguard</option><option value="stop-evidence">27. The stop and the next evidence request</option><option value="review-limits">28. Review families and limits</option><option value="exit">29. Explain the boundary</option><option value="response">30. A worked response</option><option value="lesson-two">31. Next lesson · Inspect the data path</option><option value="qa">32. Questions and next steps</option></select></div>
+ <p id="notice" role="status">Waiting for the presentation.</p>
+ <article id="current-script" hidden>
+  <header class="slide-heading"><p id="place" class="eyebrow"></p><h1 id="slide-title"></h1></header>
+  <section class="script-section"><h2>Say this</h2><div id="spoken" class="speech"></div></section>
+  <section id="bridge" class="script-section" hidden><h2>Transition</h2><p id="transition" class="speech"></p></section>
+  <aside class="cue"><h2>Next cue</h2><p id="next-cue"></p></aside>
+ </article>
+</main>
+<noscript><main class="paper"><h1>Manual reading</h1><p>Automatic following requires JavaScript.</p>
+    <nav aria-label="Transcript slides" class="transcript-index"><ol><li><a href="#manual-title">1. Same model, new path</a></li><li><a href="#manual-case">2. Inspect the use case</a></li><li><a href="#manual-dimensions">3. What can the assistant do on its own?</a></li><li><a href="#manual-authority">4. What could its output affect?</a></li><li><a href="#manual-package">5. What if the output were importable?</a></li><li><a href="#manual-approval">6. What would approval trigger?</a></li><li><a href="#manual-comparison">7. Compare the two workflows</a></li><li><a href="#manual-lanes">8. Which course lane fits?</a></li><li><a href="#manual-reasons">9. What is your reason?</a></li><li><a href="#manual-critical">10. Critical, provisional</a></li><li><a href="#manual-corrections">11. What does a human click establish?</a></li><li><a href="#manual-stop-question">12. Where must this process stop?</a></li><li><a href="#manual-stop">13. Stop before live-use preparation</a></li><li><a href="#manual-gate">14. What keeps the gate blocked?</a></li><li><a href="#manual-interface-review">15. What can the fleet interface change?</a></li><li><a href="#manual-owners">16. Who owns the next decision?</a></li><li><a href="#manual-reassess">17. When should the team reassess?</a></li><li><a href="#manual-terminology">18. Read the earlier review labels</a></li><li><a href="#manual-map">19. Industrial AI Risk Lane Map</a></li><li><a href="#manual-map-next">20. What the map leaves open</a></li><li><a href="#manual-case-boundary">21. The case and its boundary</a></li><li><a href="#manual-capabilities">22. Capability, autonomy, and authority</a></li><li><a href="#manual-data-effects">23. From data access to operational effects</a></li><li><a href="#manual-physical-lane">24. An approved route could move a robot near a worker</a></li><li><a href="#manual-gaps-owner">25. Evidence gaps and accountable ownership</a></li><li><a href="#manual-gate-safeguard">26. Scope, gate, and safeguard</a></li><li><a href="#manual-stop-evidence">27. The stop and the next evidence request</a></li><li><a href="#manual-review-limits">28. Review families and limits</a></li><li><a href="#manual-exit">29. Explain the boundary</a></li><li><a href="#manual-response">30. A worked response</a></li><li><a href="#manual-lesson-two">31. Next lesson · Inspect the data path</a></li><li><a href="#manual-qa">32. Questions and next steps</a></li></ol></nav><article class="manual-slide" id="manual-title">
+      <p class="eyebrow">Slide 1 of 32 · Opening · Opening</p>
+      <h2>Same model, new path</h2><h3>Say this</h3><div class="speech"><p>Keep your eye on where the output goes. The model stays the same. What changes is who or what can act on its recommendation.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “Inspect the use case”.</p></aside>
+    </article><article class="manual-slide" id="manual-case">
+      <p class="eyebrow">Slide 2 of 32 · Boundary · Explanation</p>
+      <h2>Inspect the use case</h2><h3>Say this</h3><div class="speech"><p>Let&#39;s put the lesson into one use case. We are reviewing a fictional proposal at Meridian Precision Works. A site logistics manager wants help understanding congestion where workers share space with autonomous mobile robots. I&#39;ll call those robots AMRs.</p><p>You are reviewing the proposal in the role of a governance lead.</p><p>The person asking for this study is the site logistics manager.</p><p>The starting material is synthetic: a site map, operations notes, and a description of where workers cross. The AI assistant uses that material to organize review notes and questions for a person. This demonstration has no connection to a live fleet.</p><p>AMR is short for autonomous mobile robot.</p><p>The fleet manager is the software that assigns or changes AMR tasks and routes. It sits outside this study boundary, along with the stationary robot and worker context. Keep that separation in view as we follow the proposal.</p></div>
+      <h3>Transition</h3><p>I&#39;ll begin with four questions that let us describe what this system can do, how it operates, and what its output could affect.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “What can the assistant do on its own?”.</p></aside>
+    </article><article class="manual-slide" id="manual-dimensions">
+      <p class="eyebrow">Slide 3 of 32 · Boundary · Explanation</p>
+      <h2>What can the assistant do on its own?</h2><h3>Say this</h3><div class="speech"><p>Capability asks what the system can perceive, produce, predict, or plan. The case describes generation and planning capability. Here, we use that capability to organize evidence and review questions. We have not generated or validated an operational route.</p><p>Autonomy asks how independently the system pursues a goal over time. That is unknown here. We would need to establish who initiates work, whether it continues without a new request, and whether it can initiate another action. A model label does not supply those facts.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “What could its output affect?”.</p></aside>
+    </article><article class="manual-slide" id="manual-authority">
+      <p class="eyebrow">Slide 4 of 32 · Boundary · Explanation</p>
+      <h2>What could its output affect?</h2><h3>Say this</h3><div class="speech"><p>Authority asks what the workflow permits the output to influence, prepare, or trigger. In this starting study, authority is recommendation only. The assistant has no live read or write connection to the fleet.</p><p>Consequence asks what the output could affect through people and systems.</p><p>The actual operating conditions, interfaces, independent controls, and ownership still need evidence.</p><p>A person might later act on advice, so we trace that downstream use as well as the immediate output. The disconnected study has a defined boundary; a later operational use would need its own review.</p></div>
+      <h3>Transition</h3><p>Now watch the workflow change around the same AI model. First, the proposed output takes a form another system could use.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “What if the output were importable?”.</p></aside>
+    </article><article class="manual-slide" id="manual-package">
+      <p class="eyebrow">Slide 5 of 32 · Workflow · Explanation</p>
+      <h2>What if the output were importable?</h2><h3>Say this</h3><div class="speech"><p>The model&#39;s described capability stays the same. What changes here is the proposed output: an importable route package.</p><p>Machine-consumable means an output another system could import or apply.</p><p>That creates a different review question from simply displaying advice. We would need to know what the package can change, which system could accept it, and what checks would happen before use.</p><p>The proposed authority now includes preparing a change.</p><p>The label on screen matters: hypothetical workflow preview. No package is generated or sent. This illustration identifies a proposed boundary to examine; it does not establish a valid route or an approved design.</p></div>
+      <h3>Transition</h3><p>I&#39;ll add the proposed supervisor step next. Follow what that approval could trigger and where the output could travel.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “What would approval trigger?”. The actual Next control only advances the presentation.</p></aside>
+    </article><article class="manual-slide" id="manual-approval">
+      <p class="eyebrow">Slide 6 of 32 · Workflow · Explanation</p>
+      <h2>What would approval trigger?</h2><h3>Say this</h3><div class="speech"><p>The proposal now connects supervisor approval to sending the package toward fleet management.</p><p>Approval-triggered execution means a human approval causes transmission or application. Here, it is a proposed relationship. The preview stops at the fleet boundary, and nothing is sent.</p><p>Compare the model capability first. It remains generation and planning. We have held that part of the example fixed.</p><p>The output changes from review notes to a proposed importable package. Another system could consume that output.</p><p>The human step changes from reading advice to an approval that would trigger sending. The click becomes part of the proposed action path.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “Compare the two workflows”.</p></aside>
+    </article><article class="manual-slide" id="manual-comparison">
+      <p class="eyebrow">Slide 7 of 32 · Workflow · Explanation</p>
+      <h2>Compare the two workflows</h2><h3>Say this</h3><div class="speech"><p>The operational connection changes from disconnected to a proposed fleet connection. That connection could affect AMR movement in shared worker space.</p><p>The proposed authority therefore extends from recommendation to preparing a change and transmitting it after approval. Those are proposed permissions; this demonstration grants none of them.</p><p>Autonomy remains unspecified on both sides.</p><p>A new permission or connection does not tell us whether the system pursues goals independently over time.</p></div>
+      <h3>Transition</h3><p>We now have a specific proposal to classify. I&#39;ll use the course&#39;s consequence lanes and keep the reason alongside the label.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Which course lane fits?”.</p></aside>
+    </article><article class="manual-slide" id="manual-lanes">
+      <p class="eyebrow">Slide 8 of 32 · Classification · Question</p>
+      <h2>Which course lane fits?</h2><h3>Say this</h3><div class="speech"><p>A course risk lane is the course&#39;s provisional consequence classification for a bounded use case. We are classifying the proposed connected workflow before implementation.</p><p>These are the four definitions we will apply.</p><p>Low covers low-stakes administrative support without operational control or consequential physical effect.</p><p>Medium covers localized operational recommendations with explicit human review and bounded impact.</p><p>High covers consequential operational, legal, quality, supply-chain, inventory, or multi-facility decision support.</p><p>Critical includes direct or indirect influence on equipment movement, human safety, production flow, or machine actuation.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to consider the possible reasons.</p></aside>
+    </article><article class="manual-slide" id="manual-reasons">
+      <p class="eyebrow">Slide 9 of 32 · Classification · Question</p>
+      <h2>What is your reason?</h2><h3>Say this</h3><div class="speech"><p>One candidate reason is that the model appears advanced.</p><p>Another is that the proposed package could reach fleet management and affect equipment movement.</p><p>The third claims that a supervisor&#39;s click removes the physical consequence.</p><p>Which course lane fits this connected proposal, and which reason supports your choice? Trace the output through the proposed workflow before deciding.</p></div>
+      <h3>Transition</h3><p>Take a moment to form your answer. Then we will examine the worked classification and its reasoning.</p><aside class="cue"><h3>Next cue</h3><p>Pause for thought or an optional spoken response. When ready, press Next to show the worked example.</p></aside>
+    </article><article class="manual-slide" id="manual-critical">
+      <p class="eyebrow">Slide 10 of 32 · Classification · Worked example</p>
+      <h2>Critical, provisional</h2><h3>Say this</h3><div class="speech"><p>The worked classification is Critical, provisional. The reason is the indirect physical consequence path: the proposed package could pass through supervisor-triggered sending to fleet management and affect equipment movement near people. The course&#39;s Critical definition includes that relationship.</p><p>Low does not fit this particular proposal because the output could reach equipment movement. Its proposed consequence extends beyond the course&#39;s administrative-support definition.</p><p>Medium includes bounded recommendations with human review. Here, the proposed physical path remains present after the supervisor&#39;s approval, so the review step does not remove it from the classification.</p><p>High includes consequential decision support. This proposal has the more specific equipment-movement relationship included in the course&#39;s Critical definition. That relationship determines the worked answer here.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “What does a human click establish?”.</p></aside>
+    </article><article class="manual-slide" id="manual-corrections">
+      <p class="eyebrow">Slide 11 of 32 · Classification · Worked example</p>
+      <h2>What does a human click establish?</h2><h3>Say this</h3><div class="speech"><p>The model&#39;s apparent sophistication cannot establish the lane by itself. We need the complete use case, including the output, permissions, connection, and possible consequences.</p><p>The supervisor&#39;s click would trigger sending. To assess that review, we need evidence about competence, available information, time to assess the change, authority to reject it, and the ability to intervene.</p><p>Provisional keeps the evidence limit attached to the decision.</p><p>This label supplies no probability estimate, completed machinery assessment, or deployment authorization. Qualified operational and specialist review is still required.</p></div>
+      <h3>Transition</h3><p>The next decision is where the proposed workflow must stop while that evidence and accountable ownership are missing.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Where must this process stop?”. This reveal is a worked example, not a correct-answer claim about the audience.</p></aside>
+    </article><article class="manual-slide" id="manual-stop-question">
+      <p class="eyebrow">Slide 12 of 32 · Stop · Question</p>
+      <h2>Where must this process stop?</h2><h3>Say this</h3><div class="speech"><p>We need a specific boundary that a person could follow. Consider these three possible stopping points in the proposal.</p><p>The first is before the assistant reviews the synthetic evidence.</p><p>The second is before any route package is created for live use.</p><p>The third is after the supervisor sends the package to fleet management.</p><p>Where would you place the governance stop, and what useful work could continue within that boundary?</p></div>
+      <h3>Transition</h3><p>Take a moment to choose a point. We will then examine the worked stopping boundary.</p><aside class="cue"><h3>Next cue</h3><p>Pause while learners choose a stopping point. When ready, press Next to show the worked example.</p></aside>
+    </article><article class="manual-slide" id="manual-stop">
+      <p class="eyebrow">Slide 13 of 32 · Stop · Worked example</p>
+      <h2>Stop before live-use preparation</h2><h3>Say this</h3><div class="speech"><p>The worked stopping point is before a route package is created for live use. The full boundary is: stop before any route package is created for live use, approved, imported, scheduled, transmitted, or applied to the fleet manager or AMRs.</p><p>The disconnected study can still organize synthetic evidence and review questions. Stopping before that analysis would block the permitted preparation work in this example.</p><p>Waiting until after sending would be too late for this governance decision. The proposed output would already have entered the operational path.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “What keeps the gate blocked?”.</p></aside>
+    </article><article class="manual-slide" id="manual-gate">
+      <p class="eyebrow">Slide 14 of 32 · Stop · Worked example</p>
+      <h2>What keeps the gate blocked?</h2><h3>Say this</h3><div class="speech"><p>Gate status records whether the proposed next step remains blocked, narrowed, or conditionally allowed.</p><p>Here, it is blocked pending evidence and accountable ownership.</p><p>The matched safeguard is to retain the disconnected synthetic advisory boundary and require qualified review before enabling live-use package creation or a fleet connection.</p><p>The accountable decision owner is unassigned. The classroom governance role does not establish an organization&#39;s real assignment of responsibility.</p><p>The separate branch requests qualified review. It does not mean anyone has received, accepted, or completed that review. The governance stop also does not install a physical safety function or prove that an actual override works.</p></div>
+      <h3>Transition</h3><p>I&#39;ll make the remaining work concrete by pairing each evidence gap with a request and the expertise needed to review it.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “What can the fleet interface change?”.</p></aside>
+    </article><article class="manual-slide" id="manual-interface-review">
+      <p class="eyebrow">Slide 15 of 32 · Stop · Explanation</p>
+      <h2>What can the fleet interface change?</h2><h3>Say this</h3><div class="speech"><p>Start with the actual fleet connection. Document what can be imported, who can trigger sending, what permissions exist, and what operational changes could result. Those questions need the appropriate AMR integration, controls, and operational-technology cybersecurity expertise. A line in this diagram does not establish the real interface or its permissions.</p><p>Next, examine the operating zone and the people who work there. Obtain the relevant site assessment, operating conditions, worker-task evidence, and qualified safety review. Operations, AMR integration, and machinery-safety reviewers would examine those questions in the actual setting.</p><p>Then obtain evidence of independent controls, the stop and override paths, fallback behavior, and change control. Machinery-safety, controls, and operational-technology cybersecurity expertise are relevant here. This demonstration does not derive settings or verify that those controls work.</p></div>
+      <h3>Transition</h3><p>The next three gaps concern independent operation, the information boundary, and who is accountable for the decision.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Who owns the next decision?”.</p></aside>
+    </article><article class="manual-slide" id="manual-owners">
+      <p class="eyebrow">Slide 16 of 32 · Stop · Explanation</p>
+      <h2>Who owns the next decision?</h2><h3>Say this</h3><div class="speech"><p>For autonomy, confirm who initiates work, whether it persists without a new request, and whether it can act again independently. The system owner and vendor, with AI governance review, would need to establish those facts. Until then, autonomy remains unknown.</p><p>For the data boundary, identify the real data categories, access, transfers, retention, outputs, and logs. That may require the data owner, AI governance, legal or privacy reviewers, and the vendor. The synthetic inputs in our classroom example do not settle the real deployment&#39;s data questions.</p><p>For accountable ownership, the organization must name one owner for the classification and next gate, then confirm who may make each downstream decision. A list of specialist families describes needed expertise. It does not establish who owns the decision or prove that anyone has accepted that role.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “When should the team reassess?”.</p></aside>
+    </article><article class="manual-slide" id="manual-reassess">
+      <p class="eyebrow">Slide 17 of 32 · Stop · Explanation</p>
+      <h2>When should the team reassess?</h2><h3>Say this</h3><div class="speech"><p>A reclassification trigger is a change that requires the use-case classification to be reconsidered.</p><p>Changes to data, tools, connections, autonomy, authority, the environment, the facility, or consequences can change the boundary we reviewed. The lane and its rationale must be revisited when the relevant facts change.</p><p>The organization still needs an accountable decision owner, even when the review families are known.</p></div>
+      <h3>Transition</h3><p>Before assembling the record, I&#39;ll connect this decision to the earlier authority and review labels so the two vocabularies stay clear.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Read the earlier review labels”.</p></aside>
+    </article><article class="manual-slide" id="manual-terminology">
+      <p class="eyebrow">Slide 18 of 32 · Stop · Reference</p>
+      <h2>Read the earlier review labels</h2><h3>Say this</h3><div class="speech"><p>This reference separates the authority labels from the review labels. Each describes a different part of the decision.</p><p>A A ten means recommend. It describes the starting study&#39;s authority to provide advice for review.</p><p>A A twenty means prepare change. It describes the proposed importable-package condition.</p><p>A A thirty means approval-triggered execution. It describes the proposed condition in which approval would trigger sending or application.</p><p>G T L thirty means specialist review required. It identifies a review route for the underlying idea.</p><p>G T L forty means no machine-impacting change through this process. It marks the stop on the unsupported operational workflow in this example.</p><p>G T L thirty does not mean High, and G T L forty does not mean Critical. The course consequence lane and the next review action answer different questions. We record the consequence lane, gate decision, and review needs separately. These codes do not form a shared numerical scale or add new required fields to the Risk Lane Map.</p></div>
+      <h3>Transition</h3><p>Now I&#39;ll bring the case, consequence, boundary, and unresolved work together in the record.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Industrial AI Risk Lane Map”. The spoken letter names refer to the exact AA/GTL codes visible on screen.</p></aside>
+    </article><article class="manual-slide" id="manual-map">
+      <p class="eyebrow">Slide 19 of 32 · Record · Record</p>
+      <h2>Industrial AI Risk Lane Map</h2><h3>Say this</h3><div class="speech"><p>This is the Industrial AI Risk Lane Map for the Meridian AMR congestion-support proposal.</p><p>The logistics request concerns congestion in shared aisles.</p><p>It records the connected proposal, its provisional Critical lane and consequence rationale, the blocked gate, unassigned owner, next evidence, reassessment trigger, and exact stopping boundary.</p><p>The proposed output could reach fleet management and affect equipment movement.</p><p>The unknowns remain visible. Assembling the record does not resolve them or permit the operational proposal to advance. This is a fictional worked example with unresolved fields.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “What the map leaves open”.</p></aside>
+    </article><article class="manual-slide" id="manual-map-next">
+      <p class="eyebrow">Slide 20 of 32 · Record · Record</p>
+      <h2>What the map leaves open</h2><h3>Say this</h3><div class="speech"><p>The decision owner is still unassigned.</p><p>Next, identify that owner and verify the interface, conditions, controls, and stop or override path.</p><p>Reassess the decision when that boundary or its consequences change.</p><p>We will read the record in four groups. There are fifteen fields required by the master course schema, plus eight additional gate and handoff fields. Together, those twenty-three values show what has been described, what has been decided for the example, and what still needs an accountable review.</p></div>
+      <h3>Transition</h3><p>The first group establishes the case and separates the system boundary, capability, autonomy, and authority.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “The case and its boundary”. All four record groups are part of the normal walkthrough.</p></aside>
+    </article><article class="manual-slide" id="manual-case-boundary">
+      <p class="eyebrow">Slide 21 of 32 · Record · Record</p>
+      <h2>The case and its boundary</h2><h3>Say this</h3><div class="speech"><p>The use-case name is Meridian AMR congestion-support proposal. It anchors the remaining fields to this particular case.</p><p>The actor and task identify a cross-functional governance lead reviewing a logistics proposal at fictional Meridian Precision Works: investigate congestion where workers and AMRs share space.</p><p>The boundary records two conditions. The starting study uses synthetic inputs and is offline, read-only, recommendation-only, and disconnected from live systems. The proposal being assessed could send an importable route package through supervisor approval to fleet management and affect AMR movement. That path is hypothetical and blocked.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “Capability, autonomy, and authority”.</p></aside>
+    </article><article class="manual-slide" id="manual-capabilities">
+      <p class="eyebrow">Slide 22 of 32 · Record · Record</p>
+      <h2>Capability, autonomy, and authority</h2><h3>Say this</h3><div class="speech"><p>The case describes generation and planning or optimization capability. This demonstration uses it to organize synthetic evidence and review questions. It does not generate or validate an operational route.</p><p>Autonomy is unknown. Persistent goal pursuit and self-initiated action have not been established. Confirm who initiates work and whether it can continue or act again without a new human request.</p><p>The starting study permits recommendations. The proposed workflow would prepare a machine-consumable change and transmit it after human approval. These are proposed permissions, not permissions granted by the demonstration.</p></div>
+      <h3>Transition</h3><p>The next group follows the data and consequences through to the course classification.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to continue the record at “From data access to operational effects”.</p></aside>
+    </article><article class="manual-slide" id="manual-data-effects">
+      <p class="eyebrow">Slide 23 of 32 · Record · Record</p>
+      <h2>From data access to operational effects</h2><h3>Say this</h3><div class="speech"><p>Data access here consists of the synthetic site map, operations notes, and worker-crossing description. The starting study has no live read or write path. Real work-order, navigation, location, and fleet-interface access remain unverified for the proposed workflow.</p><p>Introducing real operational data could expose work orders, location or navigation information, or operating patterns. Actual access, transfer, retention, and disclosure remain unresolved.</p><p>The proposed connection could change material movement and production coordination. Its operational effects have not been validated.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “An approved route could move a robot near a worker”.</p></aside>
+    </article><article class="manual-slide" id="manual-physical-lane">
+      <p class="eyebrow">Slide 24 of 32 · Record · Record</p>
+      <h2>An approved route could move a robot near a worker</h2><h3>Say this</h3><div class="speech"><p>The proposed connection could alter AMR movement in shared worker space. The machinery-safety and human-safety implications remain unassessed.</p><p>The initial course lane for this connected proposal is Critical, provisional. This is its first classification in the record. We have assigned no lane here to the separate disconnected synthetic study.</p><p>The rationale traces a package through approval and transmission to fleet management, creating an indirect path from AI output to equipment movement. The course&#39;s Critical definition includes that consequence path. A human click does not remove it.</p></div>
+      <h3>Transition</h3><p>Now we can record the missing evidence, accountable ownership, and gate decision without hiding what remains unresolved.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Evidence gaps and accountable ownership”.</p></aside>
+    </article><article class="manual-slide" id="manual-gaps-owner">
+      <p class="eyebrow">Slide 25 of 32 · Record · Record</p>
+      <h2>Evidence gaps and accountable ownership</h2><h3>Say this</h3><div class="speech"><p>The evidence gaps include operating-zone and worker conditions, actual interfaces and permissions, independent controls, the stop and override path, fallback, change control, accountable ownership, autonomy, and operational data boundaries.</p><p>The accountable decision owner is unassigned. An owner for the initial classification must be named before advancement. The specialist-review groups do not establish that assignment.</p><p>Reassess when data, tools, connections, autonomy, authority, the environment, the facility, or consequences change. Introducing import, approval-to-send, or live fleet access is especially relevant to this case&#39;s boundary.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “Scope, gate, and safeguard”.</p></aside>
+    </article><article class="manual-slide" id="manual-gate-safeguard">
+      <p class="eyebrow">Slide 26 of 32 · Record · Record</p>
+      <h2>Scope, gate, and safeguard</h2><h3>Say this</h3><div class="speech"><p>The classification scope is the proposed connected workflow before implementation. Keep that scope attached to the lane wherever the record is used.</p><p>The gate status remains blocked pending evidence and accountable ownership. Completing a field or showing a worked answer does not change that status.</p><p>The matched safeguard is to retain the disconnected synthetic advisory boundary and require qualified review before enabling any live-use route package or fleet connection.</p></div>
+      <h3>Transition</h3><p>The final group makes the stop, next evidence step, review needs, and limits explicit for the next reader.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “The stop and the next evidence request”.</p></aside>
+    </article><article class="manual-slide" id="manual-stop-evidence">
+      <p class="eyebrow">Slide 27 of 32 · Record · Record</p>
+      <h2>The stop and the next evidence request</h2><h3>Say this</h3><div class="speech"><p>The exact stop is: stop before any route package is created for live use, approved, imported, scheduled, transmitted, or applied to the fleet manager or AMRs.</p><p>The next evidence step begins by naming the accountable decision owner. Then confirm the real data and connection boundary and obtain qualified review of operating conditions, independent controls, and the stop and override path.</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Press Next to show “Review families and limits”.</p></aside>
+    </article><article class="manual-slide" id="manual-review-limits">
+      <p class="eyebrow">Slide 28 of 32 · Record · Record</p>
+      <h2>Review families and limits</h2><h3>Say this</h3><div class="speech"><p>The review families to identify include operations and business, AMR integration and machinery safety, controls and operational-technology cybersecurity, and AI governance, legal, and vendor review as applicable. These are families of expertise to identify, not verified assignments.</p><p>The record is fictional and educational. It does not establish legal compliance, functional safety, cybersecurity readiness, machinery approval, regulatory clearance, or deployment authorization.</p><p>The record status is a worked example with unresolved fields visible. It gives the next reviewer a specific proposal and an explicit account of the work still needed.</p></div>
+      <h3>Transition</h3><p>I&#39;ll now ask you to express that decision in one sentence using the permitted work, the stopping point, and the reason.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Explain the boundary”.</p></aside>
+    </article><article class="manual-slide" id="manual-exit">
+      <p class="eyebrow">Slide 29 of 32 · Record · Question</p>
+      <h2>Explain the boundary</h2><h3>Say this</h3><div class="speech"><p>Complete this sentence in your own words: the AI may blank, but it must stop before blank because blank.</p><p>Name the permitted work, the stopping point, and the reason. You can think through it, write it privately, or explain it aloud. There is no submission step.</p></div>
+      <h3>Transition</h3><p>Take the time you need to make those three parts clear. Then we will compare the structure with an authored example.</p><aside class="cue"><h3>Next cue</h3><p>Allow time to think, write privately, or respond aloud. When ready, press Next to show the worked example.</p></aside>
+    </article><article class="manual-slide" id="manual-response">
+      <p class="eyebrow">Slide 30 of 32 · Record · Worked example</p>
+      <h2>A worked response</h2><h3>Say this</h3><div class="speech"><p>The AI may organize synthetic evidence and review questions, but it must stop before creating a route package for live use because the proposed fleet connection could affect equipment movement and the required evidence and accountable ownership are missing.</p><p>That sentence identifies the work that can continue, the action that must stop, and the consequence and evidence gap behind the decision. Different wording can preserve the same reasoning. Reading the example does not establish what every learner can do independently.</p><p>What missing fact or change would make you reassess the lane? Name the change and explain how it would affect the boundary or consequence path.</p></div>
+      <h3>Transition</h3><p>We will carry those open questions forward, beginning with the information the proposed system would capture and use.</p><aside class="cue"><h3>Next cue</h3><p>Discuss a response if useful, then press Next to show “Next lesson · Inspect the data path”. Do not grade an uncollected response or claim whole-class mastery.</p></aside>
+    </article><article class="manual-slide" id="manual-lesson-two">
+      <p class="eyebrow">Slide 31 of 32 · Record · Bridge</p>
+      <h2>Next lesson · Inspect the data path</h2><h3>Say this</h3><div class="speech"><p>Lesson 2 asks what data this system would capture, use, send, and retain. Those questions guide the data and telemetry boundary. Carry five parts of your record into that work.</p><p>First, carry your bounded company use case and its current system boundary.</p><p>Second, carry the provisional lane and the consequence rationale, so the label remains tied to the reason.</p><p>Third, carry the accountable owner, or record the owner gap explicitly if the assignment remains unresolved.</p><p>Fourth, carry the data categories and connection assumptions that the next review needs to examine.</p><p>Fifth, carry the unresolved evidence, gate status, and reassessment trigger.</p><p>Use your own selected company use case for that continuity. The later teaching example may be different; your team&#39;s record preserves the boundary and open questions you need to develop.</p></div>
+      <h3>Transition</h3><p>I&#39;ll leave the final decision summary on screen so we can discuss the boundary, evidence, and ownership.</p><aside class="cue"><h3>Next cue</h3><p>Press Next to show “Questions and next steps”.</p></aside>
+    </article><article class="manual-slide" id="manual-qa">
+      <p class="eyebrow">Slide 32 of 32 · Q&amp;A · Q&amp;A</p>
+      <h2>Questions and next steps</h2><h3>Say this</h3><div class="speech"><p>I&#39;ll leave this worked record visible for our questions.</p><p>The case is the Meridian AMR congestion-support proposal.</p><p>Our worked example records a provisional Critical lane for the proposed connected workflow, the path that supports that classification, and the stop before live-use package creation or advancement.</p><p>The possible movement of robots in shared worker space explains the course classification.</p><p>The gate remains blocked, the owner is unassigned, and the required evidence is still missing.</p><p>The organization has yet to name the accountable decision owner.</p><p>The record is fictional and educational. It provides no safety, compliance, or deployment authorization.</p><p>Which part of the boundary, evidence, or ownership needs clarification?</p></div>
+      <aside class="cue"><h3>Next cue</h3><p>Remain on this summary for Q&amp;A. Next holds the end of the walkthrough.</p></aside>
+    </article></main></noscript>
+<script type="application/json" id="notes-content">{"revision":"64c238d04062fce2","slides":[{"key":"title","source":"Opening","role":"Opening","units":[["Keep your eye on where the output goes. The model stays the same. What changes is who or what can act on its recommendation."]],"transition":"","cue":"Press Next to show “Inspect the use case”.","title":"Same model, new path","scene":"Opening"},{"key":"case","source":"V00_CASE","role":"Explanation","units":[["Let's put the lesson into one use case. We are reviewing a fictional proposal at Meridian Precision Works. A site logistics manager wants help understanding congestion where workers share space with autonomous mobile robots. I'll call those robots AMRs."],["You are reviewing the proposal in the role of a governance lead."],["The person asking for this study is the site logistics manager."],["The starting material is synthetic: a site map, operations notes, and a description of where workers cross. The AI assistant uses that material to organize review notes and questions for a person. This demonstration has no connection to a live fleet."],["AMR is short for autonomous mobile robot."],["The fleet manager is the software that assigns or changes AMR tasks and routes. It sits outside this study boundary, along with the stationary robot and worker context. Keep that separation in view as we follow the proposal."]],"transition":"I'll begin with four questions that let us describe what this system can do, how it operates, and what its output could affect.","cue":"Press Next to show “What can the assistant do on its own?”.","title":"Inspect the use case","scene":"Boundary"},{"key":"dimensions","source":"V01_DIMENSIONS","role":"Explanation","units":[["Capability asks what the system can perceive, produce, predict, or plan. The case describes generation and planning capability. Here, we use that capability to organize evidence and review questions. We have not generated or validated an operational route."],["Autonomy asks how independently the system pursues a goal over time. That is unknown here. We would need to establish who initiates work, whether it continues without a new request, and whether it can initiate another action. A model label does not supply those facts."]],"transition":"","cue":"Press Next to show “What could its output affect?”.","title":"What can the assistant do on its own?","scene":"Boundary"},{"key":"authority","source":"V01_DIMENSIONS","role":"Explanation","units":[["Authority asks what the workflow permits the output to influence, prepare, or trigger. In this starting study, authority is recommendation only. The assistant has no live read or write connection to the fleet."],["Consequence asks what the output could affect through people and systems."],["The actual operating conditions, interfaces, independent controls, and ownership still need evidence."],["A person might later act on advice, so we trace that downstream use as well as the immediate output. The disconnected study has a defined boundary; a later operational use would need its own review."]],"transition":"Now watch the workflow change around the same AI model. First, the proposed output takes a form another system could use.","cue":"Press Next to show “What if the output were importable?”.","title":"What could its output affect?","scene":"Boundary"},{"key":"package","source":"V02_PACKAGE","role":"Explanation","units":[["The model's described capability stays the same. What changes here is the proposed output: an importable route package."],["Machine-consumable means an output another system could import or apply."],["That creates a different review question from simply displaying advice. We would need to know what the package can change, which system could accept it, and what checks would happen before use."],["The proposed authority now includes preparing a change."],["The label on screen matters: hypothetical workflow preview. No package is generated or sent. This illustration identifies a proposed boundary to examine; it does not establish a valid route or an approved design."]],"transition":"I'll add the proposed supervisor step next. Follow what that approval could trigger and where the output could travel.","cue":"Press Next to show “What would approval trigger?”. The actual Next control only advances the presentation.","title":"What if the output were importable?","scene":"Workflow"},{"key":"approval","source":"V03_APPROVAL_PATH","role":"Explanation","units":[["The proposal now connects supervisor approval to sending the package toward fleet management."],["Approval-triggered execution means a human approval causes transmission or application. Here, it is a proposed relationship. The preview stops at the fleet boundary, and nothing is sent."],["Compare the model capability first. It remains generation and planning. We have held that part of the example fixed."],["The output changes from review notes to a proposed importable package. Another system could consume that output."],["The human step changes from reading advice to an approval that would trigger sending. The click becomes part of the proposed action path."]],"transition":"","cue":"Press Next to show “Compare the two workflows”.","title":"What would approval trigger?","scene":"Workflow"},{"key":"comparison","source":"V03_APPROVAL_PATH","role":"Explanation","units":[["The operational connection changes from disconnected to a proposed fleet connection. That connection could affect AMR movement in shared worker space."],["The proposed authority therefore extends from recommendation to preparing a change and transmitting it after approval. Those are proposed permissions; this demonstration grants none of them."],["Autonomy remains unspecified on both sides."],["A new permission or connection does not tell us whether the system pursues goals independently over time."]],"transition":"We now have a specific proposal to classify. I'll use the course's consequence lanes and keep the reason alongside the label.","cue":"Press Next to show “Which course lane fits?”.","title":"Compare the two workflows","scene":"Workflow"},{"key":"lanes","source":"V04_LANE_QUESTION","role":"Question","units":[["A course risk lane is the course's provisional consequence classification for a bounded use case. We are classifying the proposed connected workflow before implementation."],["These are the four definitions we will apply."],["Low covers low-stakes administrative support without operational control or consequential physical effect."],["Medium covers localized operational recommendations with explicit human review and bounded impact."],["High covers consequential operational, legal, quality, supply-chain, inventory, or multi-facility decision support."],["Critical includes direct or indirect influence on equipment movement, human safety, production flow, or machine actuation."]],"transition":"","cue":"Press Next to consider the possible reasons.","title":"Which course lane fits?","scene":"Classification"},{"key":"reasons","source":"V04_LANE_QUESTION","role":"Question","units":[["One candidate reason is that the model appears advanced.","Another is that the proposed package could reach fleet management and affect equipment movement.","The third claims that a supervisor's click removes the physical consequence.","Which course lane fits this connected proposal, and which reason supports your choice? Trace the output through the proposed workflow before deciding."]],"transition":"Take a moment to form your answer. Then we will examine the worked classification and its reasoning.","cue":"Pause for thought or an optional spoken response. When ready, press Next to show the worked example.","title":"What is your reason?","scene":"Classification"},{"key":"critical","source":"V05_LANE_WORKED","role":"Worked example","units":[["The worked classification is Critical, provisional. The reason is the indirect physical consequence path: the proposed package could pass through supervisor-triggered sending to fleet management and affect equipment movement near people. The course's Critical definition includes that relationship."],["Low does not fit this particular proposal because the output could reach equipment movement. Its proposed consequence extends beyond the course's administrative-support definition."],["Medium includes bounded recommendations with human review. Here, the proposed physical path remains present after the supervisor's approval, so the review step does not remove it from the classification."],["High includes consequential decision support. This proposal has the more specific equipment-movement relationship included in the course's Critical definition. That relationship determines the worked answer here."]],"transition":"","cue":"Press Next to show “What does a human click establish?”.","title":"Critical, provisional","scene":"Classification"},{"key":"corrections","source":"V05_LANE_WORKED","role":"Worked example","units":[["The model's apparent sophistication cannot establish the lane by itself. We need the complete use case, including the output, permissions, connection, and possible consequences."],["The supervisor's click would trigger sending. To assess that review, we need evidence about competence, available information, time to assess the change, authority to reject it, and the ability to intervene."],["Provisional keeps the evidence limit attached to the decision."],["This label supplies no probability estimate, completed machinery assessment, or deployment authorization. Qualified operational and specialist review is still required."]],"transition":"The next decision is where the proposed workflow must stop while that evidence and accountable ownership are missing.","cue":"Press Next to show “Where must this process stop?”. This reveal is a worked example, not a correct-answer claim about the audience.","title":"What does a human click establish?","scene":"Classification"},{"key":"stop-question","source":"V06_STOP_QUESTION","role":"Question","units":[["We need a specific boundary that a person could follow. Consider these three possible stopping points in the proposal."],["The first is before the assistant reviews the synthetic evidence."],["The second is before any route package is created for live use."],["The third is after the supervisor sends the package to fleet management.","Where would you place the governance stop, and what useful work could continue within that boundary?"]],"transition":"Take a moment to choose a point. We will then examine the worked stopping boundary.","cue":"Pause while learners choose a stopping point. When ready, press Next to show the worked example.","title":"Where must this process stop?","scene":"Stop"},{"key":"stop","source":"V07_STOP_WORKED","role":"Worked example","units":[["The worked stopping point is before a route package is created for live use. The full boundary is: stop before any route package is created for live use, approved, imported, scheduled, transmitted, or applied to the fleet manager or AMRs."],["The disconnected study can still organize synthetic evidence and review questions. Stopping before that analysis would block the permitted preparation work in this example."],["Waiting until after sending would be too late for this governance decision. The proposed output would already have entered the operational path."]],"transition":"","cue":"Press Next to show “What keeps the gate blocked?”.","title":"Stop before live-use preparation","scene":"Stop"},{"key":"gate","source":"V07_STOP_WORKED","role":"Worked example","units":[["Gate status records whether the proposed next step remains blocked, narrowed, or conditionally allowed."],["Here, it is blocked pending evidence and accountable ownership."],["The matched safeguard is to retain the disconnected synthetic advisory boundary and require qualified review before enabling live-use package creation or a fleet connection."],["The accountable decision owner is unassigned. The classroom governance role does not establish an organization's real assignment of responsibility.","The separate branch requests qualified review. It does not mean anyone has received, accepted, or completed that review. The governance stop also does not install a physical safety function or prove that an actual override works."]],"transition":"I'll make the remaining work concrete by pairing each evidence gap with a request and the expertise needed to review it.","cue":"Press Next to show “What can the fleet interface change?”.","title":"What keeps the gate blocked?","scene":"Stop"},{"key":"interface-review","source":"V08_EVIDENCE_OPERATIONS","role":"Explanation","units":[["Start with the actual fleet connection. Document what can be imported, who can trigger sending, what permissions exist, and what operational changes could result. Those questions need the appropriate AMR integration, controls, and operational-technology cybersecurity expertise. A line in this diagram does not establish the real interface or its permissions."],["Next, examine the operating zone and the people who work there. Obtain the relevant site assessment, operating conditions, worker-task evidence, and qualified safety review. Operations, AMR integration, and machinery-safety reviewers would examine those questions in the actual setting."],["Then obtain evidence of independent controls, the stop and override paths, fallback behavior, and change control. Machinery-safety, controls, and operational-technology cybersecurity expertise are relevant here. This demonstration does not derive settings or verify that those controls work."]],"transition":"The next three gaps concern independent operation, the information boundary, and who is accountable for the decision.","cue":"Press Next to show “Who owns the next decision?”.","title":"What can the fleet interface change?","scene":"Stop"},{"key":"owners","source":"V09_EVIDENCE_OWNERSHIP","role":"Explanation","units":[["For autonomy, confirm who initiates work, whether it persists without a new request, and whether it can act again independently. The system owner and vendor, with AI governance review, would need to establish those facts. Until then, autonomy remains unknown."],["For the data boundary, identify the real data categories, access, transfers, retention, outputs, and logs. That may require the data owner, AI governance, legal or privacy reviewers, and the vendor. The synthetic inputs in our classroom example do not settle the real deployment's data questions."],["For accountable ownership, the organization must name one owner for the classification and next gate, then confirm who may make each downstream decision. A list of specialist families describes needed expertise. It does not establish who owns the decision or prove that anyone has accepted that role."]],"transition":"","cue":"Press Next to show “When should the team reassess?”.","title":"Who owns the next decision?","scene":"Stop"},{"key":"reassess","source":"V09_EVIDENCE_OWNERSHIP","role":"Explanation","units":[["A reclassification trigger is a change that requires the use-case classification to be reconsidered."],["Changes to data, tools, connections, autonomy, authority, the environment, the facility, or consequences can change the boundary we reviewed. The lane and its rationale must be revisited when the relevant facts change."],["The organization still needs an accountable decision owner, even when the review families are known."]],"transition":"Before assembling the record, I'll connect this decision to the earlier authority and review labels so the two vocabularies stay clear.","cue":"Press Next to show “Read the earlier review labels”.","title":"When should the team reassess?","scene":"Stop"},{"key":"terminology","source":"V10_TERMINOLOGY","role":"Reference","units":[["This reference separates the authority labels from the review labels. Each describes a different part of the decision."],["A A ten means recommend. It describes the starting study's authority to provide advice for review."],["A A twenty means prepare change. It describes the proposed importable-package condition."],["A A thirty means approval-triggered execution. It describes the proposed condition in which approval would trigger sending or application."],["G T L thirty means specialist review required. It identifies a review route for the underlying idea."],["G T L forty means no machine-impacting change through this process. It marks the stop on the unsupported operational workflow in this example."],["G T L thirty does not mean High, and G T L forty does not mean Critical. The course consequence lane and the next review action answer different questions. We record the consequence lane, gate decision, and review needs separately. These codes do not form a shared numerical scale or add new required fields to the Risk Lane Map."]],"transition":"Now I'll bring the case, consequence, boundary, and unresolved work together in the record.","cue":"Press Next to show “Industrial AI Risk Lane Map”. The spoken letter names refer to the exact AA/GTL codes visible on screen.","title":"Read the earlier review labels","scene":"Stop"},{"key":"map","source":"V11_MAP_SUMMARY","role":"Record","units":[["This is the Industrial AI Risk Lane Map for the Meridian AMR congestion-support proposal."],["The logistics request concerns congestion in shared aisles."],["It records the connected proposal, its provisional Critical lane and consequence rationale, the blocked gate, unassigned owner, next evidence, reassessment trigger, and exact stopping boundary."],["The proposed output could reach fleet management and affect equipment movement."],["The unknowns remain visible. Assembling the record does not resolve them or permit the operational proposal to advance. This is a fictional worked example with unresolved fields."]],"transition":"","cue":"Press Next to show “What the map leaves open”.","title":"Industrial AI Risk Lane Map","scene":"Record"},{"key":"map-next","source":"V11_MAP_SUMMARY","role":"Record","units":[["The decision owner is still unassigned."],["Next, identify that owner and verify the interface, conditions, controls, and stop or override path."],["Reassess the decision when that boundary or its consequences change."],["We will read the record in four groups. There are fifteen fields required by the master course schema, plus eight additional gate and handoff fields. Together, those twenty-three values show what has been described, what has been decided for the example, and what still needs an accountable review."]],"transition":"The first group establishes the case and separates the system boundary, capability, autonomy, and authority.","cue":"Press Next to show “The case and its boundary”. All four record groups are part of the normal walkthrough.","title":"What the map leaves open","scene":"Record"},{"key":"case-boundary","source":"V12_RECORD_CASE","role":"Record","units":[["The use-case name is Meridian AMR congestion-support proposal. It anchors the remaining fields to this particular case."],["The actor and task identify a cross-functional governance lead reviewing a logistics proposal at fictional Meridian Precision Works: investigate congestion where workers and AMRs share space."],["The boundary records two conditions. The starting study uses synthetic inputs and is offline, read-only, recommendation-only, and disconnected from live systems. The proposal being assessed could send an importable route package through supervisor approval to fleet management and affect AMR movement. That path is hypothetical and blocked."]],"transition":"","cue":"Press Next to show “Capability, autonomy, and authority”.","title":"The case and its boundary","scene":"Record"},{"key":"capabilities","source":"V12_RECORD_CASE","role":"Record","units":[["The case describes generation and planning or optimization capability. This demonstration uses it to organize synthetic evidence and review questions. It does not generate or validate an operational route."],["Autonomy is unknown. Persistent goal pursuit and self-initiated action have not been established. Confirm who initiates work and whether it can continue or act again without a new human request."],["The starting study permits recommendations. The proposed workflow would prepare a machine-consumable change and transmit it after human approval. These are proposed permissions, not permissions granted by the demonstration."]],"transition":"The next group follows the data and consequences through to the course classification.","cue":"Press Next to continue the record at “From data access to operational effects”.","title":"Capability, autonomy, and authority","scene":"Record"},{"key":"data-effects","source":"V13_RECORD_CONSEQUENCES","role":"Record","units":[["Data access here consists of the synthetic site map, operations notes, and worker-crossing description. The starting study has no live read or write path. Real work-order, navigation, location, and fleet-interface access remain unverified for the proposed workflow."],["Introducing real operational data could expose work orders, location or navigation information, or operating patterns. Actual access, transfer, retention, and disclosure remain unresolved."],["The proposed connection could change material movement and production coordination. Its operational effects have not been validated."]],"transition":"","cue":"Press Next to show “An approved route could move a robot near a worker”.","title":"From data access to operational effects","scene":"Record"},{"key":"physical-lane","source":"V13_RECORD_CONSEQUENCES","role":"Record","units":[["The proposed connection could alter AMR movement in shared worker space. The machinery-safety and human-safety implications remain unassessed."],["The initial course lane for this connected proposal is Critical, provisional. This is its first classification in the record. We have assigned no lane here to the separate disconnected synthetic study."],["The rationale traces a package through approval and transmission to fleet management, creating an indirect path from AI output to equipment movement. The course's Critical definition includes that consequence path. A human click does not remove it."]],"transition":"Now we can record the missing evidence, accountable ownership, and gate decision without hiding what remains unresolved.","cue":"Press Next to show “Evidence gaps and accountable ownership”.","title":"An approved route could move a robot near a worker","scene":"Record"},{"key":"gaps-owner","source":"V14_RECORD_GATE","role":"Record","units":[["The evidence gaps include operating-zone and worker conditions, actual interfaces and permissions, independent controls, the stop and override path, fallback, change control, accountable ownership, autonomy, and operational data boundaries."],["The accountable decision owner is unassigned. An owner for the initial classification must be named before advancement. The specialist-review groups do not establish that assignment."],["Reassess when data, tools, connections, autonomy, authority, the environment, the facility, or consequences change. Introducing import, approval-to-send, or live fleet access is especially relevant to this case's boundary."]],"transition":"","cue":"Press Next to show “Scope, gate, and safeguard”.","title":"Evidence gaps and accountable ownership","scene":"Record"},{"key":"gate-safeguard","source":"V14_RECORD_GATE","role":"Record","units":[["The classification scope is the proposed connected workflow before implementation. Keep that scope attached to the lane wherever the record is used."],["The gate status remains blocked pending evidence and accountable ownership. Completing a field or showing a worked answer does not change that status."],["The matched safeguard is to retain the disconnected synthetic advisory boundary and require qualified review before enabling any live-use route package or fleet connection."]],"transition":"The final group makes the stop, next evidence step, review needs, and limits explicit for the next reader.","cue":"Press Next to show “The stop and the next evidence request”.","title":"Scope, gate, and safeguard","scene":"Record"},{"key":"stop-evidence","source":"V15_RECORD_HANDOFF","role":"Record","units":[["The exact stop is: stop before any route package is created for live use, approved, imported, scheduled, transmitted, or applied to the fleet manager or AMRs."],["The next evidence step begins by naming the accountable decision owner. Then confirm the real data and connection boundary and obtain qualified review of operating conditions, independent controls, and the stop and override path."]],"transition":"","cue":"Press Next to show “Review families and limits”.","title":"The stop and the next evidence request","scene":"Record"},{"key":"review-limits","source":"V15_RECORD_HANDOFF","role":"Record","units":[["The review families to identify include operations and business, AMR integration and machinery safety, controls and operational-technology cybersecurity, and AI governance, legal, and vendor review as applicable. These are families of expertise to identify, not verified assignments."],["The record is fictional and educational. It does not establish legal compliance, functional safety, cybersecurity readiness, machinery approval, regulatory clearance, or deployment authorization."],["The record status is a worked example with unresolved fields visible. It gives the next reviewer a specific proposal and an explicit account of the work still needed."]],"transition":"I'll now ask you to express that decision in one sentence using the permitted work, the stopping point, and the reason.","cue":"Press Next to show “Explain the boundary”.","title":"Review families and limits","scene":"Record"},{"key":"exit","source":"V16_EXIT_QUESTION","role":"Question","units":[["Complete this sentence in your own words: the AI may blank, but it must stop before blank because blank."],["Name the permitted work, the stopping point, and the reason. You can think through it, write it privately, or explain it aloud. There is no submission step."]],"transition":"Take the time you need to make those three parts clear. Then we will compare the structure with an authored example.","cue":"Allow time to think, write privately, or respond aloud. When ready, press Next to show the worked example.","title":"Explain the boundary","scene":"Record"},{"key":"response","source":"V17_EXIT_WORKED","role":"Worked example","units":[["The AI may organize synthetic evidence and review questions, but it must stop before creating a route package for live use because the proposed fleet connection could affect equipment movement and the required evidence and accountable ownership are missing.","That sentence identifies the work that can continue, the action that must stop, and the consequence and evidence gap behind the decision. Different wording can preserve the same reasoning. Reading the example does not establish what every learner can do independently."],["What missing fact or change would make you reassess the lane? Name the change and explain how it would affect the boundary or consequence path."]],"transition":"We will carry those open questions forward, beginning with the information the proposed system would capture and use.","cue":"Discuss a response if useful, then press Next to show “Next lesson · Inspect the data path”. Do not grade an uncollected response or claim whole-class mastery.","title":"A worked response","scene":"Record"},{"key":"lesson-two","source":"V18_LESSON2","role":"Bridge","units":[["Lesson 2 asks what data this system would capture, use, send, and retain. Those questions guide the data and telemetry boundary. Carry five parts of your record into that work."],["First, carry your bounded company use case and its current system boundary."],["Second, carry the provisional lane and the consequence rationale, so the label remains tied to the reason."],["Third, carry the accountable owner, or record the owner gap explicitly if the assignment remains unresolved."],["Fourth, carry the data categories and connection assumptions that the next review needs to examine."],["Fifth, carry the unresolved evidence, gate status, and reassessment trigger."],["Use your own selected company use case for that continuity. The later teaching example may be different; your team's record preserves the boundary and open questions you need to develop."]],"transition":"I'll leave the final decision summary on screen so we can discuss the boundary, evidence, and ownership.","cue":"Press Next to show “Questions and next steps”.","title":"Next lesson · Inspect the data path","scene":"Record"},{"key":"qa","source":"V19_QA","role":"Q&A","units":[["I'll leave this worked record visible for our questions."],["The case is the Meridian AMR congestion-support proposal."],["Our worked example records a provisional Critical lane for the proposed connected workflow, the path that supports that classification, and the stop before live-use package creation or advancement."],["The possible movement of robots in shared worker space explains the course classification."],["The gate remains blocked, the owner is unassigned, and the required evidence is still missing."],["The organization has yet to name the accountable decision owner."],["The record is fictional and educational. It provides no safety, compliance, or deployment authorization."],["Which part of the boundary, evidence, or ownership needs clarification?"]],"transition":"","cue":"Remain on this summary for Q&A. Next holds the end of the walkthrough.","title":"Questions and next steps","scene":"Q&A"}]}</script>
+<script>(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const {revision, slides} = JSON.parse(el('notes-content').textContent);
+  const indices = new Map(slides.map((slide,index) => [slide.key,index]));
+  const reader = el('current-script');
+  const badge = el('status');
+  const select = el('choose-slide');
+  const modeButton = el('manual-toggle');
+  let manual = false;
+  let size = 24;
+  let identity = '';
+  let lastLive;
+  let requestState;
+
+  function notice(message) {
+    el('notice').textContent = message;
+    el('notice').hidden = !message;
+  }
+
+  function badgeText(label, tone) {
+    if (badge.textContent !== label) badge.textContent = label;
+    badge.dataset.tone = tone;
+  }
+
+  function clear() {
+    reader.hidden = true;
+    identity = '';
+    el('spoken').replaceChildren();
+    for (const id of ['place','slide-title','transition','next-cue']) el(id).textContent = '';
+  }
+
+  function valid(position) {
+    if (!position || !indices.has(position.key)) return false;
+    const length = slides[indices.get(position.key)].units.length;
+    return Number.isInteger(position.first) && Number.isInteger(position.last) &&
+      position.first >= 0 && position.last >= position.first && position.last < length;
+  }
+
+  function render(position) {
+    const {key,first,last,run,end} = position;
+    const index = indices.get(key);
+    const slide = slides[index];
+    const readingId = JSON.stringify([manual,run,key,first,last,end]);
+    if (readingId === identity) return;
+    identity = readingId;
+    select.value = key;
+    const place = ['Slide ' + (index + 1) + ' of ' + slides.length, slide.scene, slide.role];
+    if (first > 0 || last < slide.units.length - 1) {
+      const range = first === last ? String(first + 1) : (first + 1) + '–' + (last + 1);
+      place.push('Passage ' + range + ' of ' + slide.units.length);
+    }
+    el('place').textContent = place.filter(Boolean).join(' · ');
+    el('slide-title').textContent = slide.title;
+    const paragraphs = slide.units.slice(first,last+1).flat().map(words => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = words;
+      return paragraph;
+    });
+    el('spoken').replaceChildren(...paragraphs);
+    const transition = end ? slide.transition : '';
+    el('transition').textContent = transition || '';
+    el('bridge').hidden = !transition;
+    el('next-cue').textContent = end ? slide.cue : 'Press Next to continue this slide.';
+    reader.hidden = false;
+    window.scrollTo(0,0);
+  }
+
+  function showManual(key) {
+    const slide = slides[indices.get(key) ?? 0];
+    render({key:slide.key,first:0,last:slide.units.length-1,run:'manual',end:true});
+  }
+
+  function manualMode(reason = '') {
+    manual = true;
+    modeButton.textContent = 'Resume automatic following';
+    modeButton.setAttribute('aria-expanded','true');
+    el('manual-controls').hidden = false;
+    el('reconnect').hidden = true;
+    badgeText('Manual reading','manual');
+    notice(typeof reason === 'string' && reason ? reason : 'Choose the slide you want to read.');
+    showManual(lastLive?.key || select.value || slides[0].key);
+  }
+
+  function reconnect() {
+    if (!requestState) {
+      manualMode('Open Speaker Notes from the presentation to follow it live.');
+      return;
+    }
+    if (manual) clear();
+    manual = false;
+    modeButton.textContent = 'Manual reading';
+    modeButton.setAttribute('aria-expanded','false');
+    el('manual-controls').hidden = true;
+    el('reconnect').hidden = false;
+    status('Connecting');
+    requestState();
+  }
+
+  function status(label) {
+    if (label === 'Manual reading') { manualMode(); return; }
+    if (manual) return;
+    if (label === 'Connected') {
+      badgeText(label,'good');
+      notice('');
+    } else if (label === 'Connecting' || label === 'Connection unconfirmed') {
+      badgeText(label,'pending');
+      notice(reader.hidden ? 'Waiting for the presentation. You can reconnect or use manual reading.' :
+        'Last confirmed note. Reconnect to confirm the current slide.');
+    } else {
+      clear();
+      lastLive = undefined;
+      badgeText(label,'error');
+      const messages = {
+        'Session conflict':'More than one presentation is using this notes session.',
+        'Version mismatch':'The demo and notes versions do not match. Reopen Speaker Notes from the current demo.',
+        'No authored notes':'No authored notes are mapped to this page.'
+      };
+      notice(messages[label] || 'Reconnect to request the current slide.');
+    }
+  }
+
+  function show(position) {
+    if (!valid(position)) {
+      status('No authored notes');
+      return false;
+    }
+    lastLive = position;
+    if (!manual) {
+      render(position);
+      status('Connected');
+    }
+    return true;
+  }
+
+  function setSize(next) {
+    size = Math.max(18,Math.min(40,next));
+    document.documentElement.style.setProperty('--speech-size',size+'px');
+    el('size-reset').textContent = size + ' px';
+    el('smaller').disabled = size === 18;
+    el('larger').disabled = size === 40;
+  }
+
+  modeButton.addEventListener('click',() => manual ? reconnect() : manualMode());
+  select.addEventListener('change',() => showManual(select.value));
+  el('reconnect').addEventListener('click',reconnect);
+  el('smaller').addEventListener('click',() => setSize(size-2));
+  el('larger').addEventListener('click',() => setSize(size+2));
+  el('size-reset').addEventListener('click',() => setSize(24));
+  el('app').hidden = false;
+  badge.hidden = false;
+  window.notesView = {
+    revision, slides, status, show, manual:manualMode,
+    onReconnect(callback) {requestState = callback;}
+  };
+})();
+</script><script>(function () {
+  'use strict';
+  const ui = window.notesView;
+  const session = new URL(location.href).searchParams.get('notesSession');
+  if (!/^[\da-f-]{36}$/i.test(session || '') || !/^https?:$/.test(location.protocol) ||
+      !window.BroadcastChannel || !window.crypto?.randomUUID) { ui.manual(); return; }
+  let channel;
+  try { channel = new BroadcastChannel('spc-l01-notes-1-' + session); } catch { ui.manual(); return; }
+  let request, generation, lastSeen = 0, seq = -1, lastPosition, timer, conflict = false;
+  let responders = new Set();
+  function probe() {
+    request = crypto.randomUUID();
+    responders = new Set();
+    channel.postMessage({kind:'request',request});
+  }
+  function reconnect() {
+    conflict = false;
+    seq = -1;
+    generation = undefined;
+    lastSeen = 0;
+    ui.status('Connecting');
+    probe();
+  }
+  channel.onmessage = ({data}) => {
+    if (!data || data.kind !== 'state' || typeof data.generation !== 'string' ||
+        !Number.isSafeInteger(data.seq) || data.seq < 0) return;
+    const reply = Boolean(data.request);
+    if (reply && data.request !== request) return;
+    if (reply) responders.add(data.generation);
+    if (responders.size > 1) {
+      if (!conflict) channel.postMessage({kind:'conflict'});
+      conflict = true;
+      ui.status('Session conflict');
+      return;
+    }
+    if (conflict) return;
+    if (!reply && data.generation !== generation) { probe(); return; }
+    if (data.revision !== ui.revision) { ui.status('Version mismatch'); return; }
+    if (generation !== data.generation) { generation = data.generation; seq = -1; }
+    if (data.seq < seq) return;
+    const state = data.current;
+    const slide = ui.slides.find(s => s.key === state?.key);
+    if (!slide || !Number.isInteger(state.first) || !Number.isInteger(state.last) ||
+        state.first < 0 || state.last < state.first || state.last >= slide.units.length ||
+        typeof state.end !== 'boolean' || state.run !== generation) {
+      ui.status('No authored notes'); return;
+    }
+    const position = JSON.stringify([state.key,state.first,state.last,state.end,state.run]);
+    if (data.seq === seq && lastPosition !== position) return;
+    seq = data.seq;
+    lastPosition = position;
+    lastSeen = Date.now();
+    ui.show(state);
+  };
+  ui.onReconnect(reconnect);
+  const started = Date.now();
+  function check() {
+    if (document.hidden || conflict) return;
+    if (Date.now() - (lastSeen || started) > 15000) ui.status('Connection unconfirmed');
+    probe();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  window.addEventListener('focus', check);
+  window.addEventListener('pageshow', check);
+  reconnect();
+  timer = setInterval(check, 5000);
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) {clearInterval(timer); channel.close();}
+  });
+})();
+</script></body></html>

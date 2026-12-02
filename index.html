@@ -32,6 +32,10 @@ body,button,a {overflow-wrap:anywhere}
 .identity i:nth-child(3) {background:var(--osan-mint);border-radius:65% 12% 70% 68%}
 .identity i:nth-child(4) {background:var(--osan-pink);border-radius:12% 65% 68% 70%}
 .site-label {font-weight:620}
+.presenter-tools {display:flex;gap:1rem;align-items:center}
+#speaker-notes,#separate-notes {font:inherit;font-size:.86rem;font-weight:650;padding:.38rem .7rem;background:white;color:var(--osan-blue-ink);border:1px solid var(--osan-border);border-radius:.4rem;text-decoration:none;white-space:nowrap;cursor:pointer}
+#speaker-notes:hover,#separate-notes:hover {background:var(--osan-blue)}
+#speaker-notes:focus-visible,#separate-notes:focus-visible {outline:3px solid var(--osan-blue-ink);outline-offset:2px}
 /* Static routes use the same figure and text as the enhanced presentation. */
 .deck {flex:1;min-height:0;width:min(94%,88rem);margin:0 auto;padding:clamp(.6rem,2.3vh,1.6rem) 0}
 .frame {height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start}
@@ -339,7 +343,8 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
 .record-note {padding:.42rem .8rem;border-top:1px solid var(--osan-border);font-size:.78rem;line-height:1.3;color:var(--osan-muted)}
 
 /* The opening uses the same native controls and source artwork as the lesson. */
-:where(.presenting body:has(#slide-title:not([hidden])),html:not(.presenting) body:has(.deck:not(:has(:target))),html:not(.presenting) body:has(#slide-title:is(:target,:has(:target)))) .masthead {display:none}
+:where(.presenting body:has(#slide-title:not([hidden])),html:not(.presenting) body:has(.deck:not(:has(:target))),html:not(.presenting) body:has(#slide-title:is(:target,:has(:target)))) .masthead {justify-content:flex-end;padding-block:.35rem;border-color:transparent}
+:where(.presenting body:has(#slide-title:not([hidden])),html:not(.presenting) body:has(.deck:not(:has(:target))),html:not(.presenting) body:has(#slide-title:is(:target,:has(:target)))) .masthead :is(.brand,.site-label) {display:none}
 #slide-title {
   grid-template-areas:"copy scene";grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:0;
   align-items:stretch;border:1px solid var(--osan-border);background:#fff;
@@ -410,7 +415,9 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
 <clipPath id="crop-edge_device" clipPathUnits="userSpaceOnUse"><rect x="635" y="754" width="606" height="400"></rect></clipPath>
 </defs></svg>
 <header class="masthead"><div class="brand"><span class="identity" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><p>Lesson 1 · Industrial AI evolution, autonomy, and risk lanes</p><h1>Same model, new path</h1></div></div>
-<span class="site-label">Meridian Precision Works · Fictional case</span></header>
+<div class="presenter-tools"><span class="site-label">Meridian Precision Works · Fictional case</span>
+<button id="separate-notes" type="button" hidden>Start separate notes session</button>
+<a id="speaker-notes" href="./speaker-notes.html" data-revision="64c238d04062fce2" target="_blank" aria-label="Speaker Notes (opens in another window or tab)">Speaker Notes <span aria-hidden="true">↗</span></a></div></header>
 <main class="deck" id="deck"><section class="frame" id="slide-title" data-frame="0" data-key="title"
       data-scene="Opening" data-qualified="false">
     <figure class="visual-guide vg-figure vg-cover" data-visual-key="title" aria-label="One AI model, two possible paths">
@@ -1277,6 +1284,81 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
 
 </script><script>(function () {
   'use strict';
+  const link = document.getElementById('speaker-notes');
+  const recovery = document.getElementById('separate-notes');
+  const revision = link.dataset.revision;
+  const manual = new URL(link.href);
+  manual.searchParams.set('v', revision);
+  link.href = manual.href;
+  if (!window.BroadcastChannel || !window.crypto?.randomUUID ||
+      !/^https?:$/.test(location.protocol) || /^#(static(-view)?|read-\d+)$/.test(location.hash)) return;
+
+  const generation = crypto.randomUUID();
+  const token = () => crypto.randomUUID();
+  const validToken = id => typeof id === 'string' && /^[\da-f-]{36}$/i.test(id);
+  const address = new URL(location.href);
+  let session = address.searchParams.get('notesSession');
+  let channel;
+  let current;
+  let sequence = 0;
+  function send(request) {
+    if (channel && current) channel.postMessage({
+      kind:'state', revision, generation, seq:sequence, request, current
+    });
+  }
+  function bind(id) {
+    channel?.close();
+    session = id;
+    channel = new BroadcastChannel('spc-l01-notes-1-' + session);
+    channel.onmessage = ({data}) => {
+      if (data?.kind === 'request' && validToken(data.request)) send(data.request);
+      if (data?.kind === 'conflict') recovery.hidden = false;
+    };
+    const target = new URL(manual);
+    target.searchParams.set('notesSession', session);
+    link.href = target.href;
+    link.target = 'spc-notes-' + session;
+  }
+  function persistSession() {
+    const url = new URL(location.href);
+    url.searchParams.set('notesSession', session);
+    history.replaceState(history.state, '', url);
+  }
+  // Prepare a real destination so keyboard activation and opening in another tab work.
+  try { bind(validToken(session) ? session : token()); } catch { return; }
+  link.addEventListener('click', persistSession);
+  recovery.addEventListener('click', () => {
+    bind(token());
+    persistSession();
+    recovery.hidden = true;
+    link.click();
+  });
+  window.lessonNotes = {
+    position(view, scroller, followingUnit) {
+      if (!document.documentElement.classList.contains('presenting')) return;
+      const units = Array.from(view.querySelectorAll('.unit'));
+      const box = scroller.getBoundingClientRect();
+      const shown = units.flatMap((unit,i) => {
+        if (unit.hidden) return [];
+        const rect = unit.getBoundingClientRect();
+        return rect.bottom > box.top + 1 && rect.top < box.bottom - 1 ? [i] : [];
+      });
+      const active = shown.length ? shown : units.flatMap((unit,i)=>unit.hidden ? [] : [i]);
+      if (!active.length) return;
+      const next = {key:view.dataset.key, first:active[0], last:active.at(-1),
+        end:followingUnit === null && scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 2,
+        run:generation};
+      if (current && current.key === next.key && current.first === next.first &&
+          current.last === next.last && current.end === next.end) return;
+      current = next;
+      sequence++;
+      send();
+    }
+  };
+  window.addEventListener('pagehide', event => { if (!event.persisted) channel.close(); });
+})();
+</script><script>(function () {
+  'use strict';
 
   const staticRoute = () => /^#(?:static(?:-view)?|read-\d+)$/.test(window.location.hash);
   if (staticRoute()) {
@@ -1318,6 +1400,7 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
     next.setAttribute('aria-disabled', String(next.disabled));
     if (active === previous && previous.disabled && !next.disabled) next.focus({ preventScroll: true });
     if (active === next && next.disabled && !previous.disabled) previous.focus({ preventScroll: true });
+    window.lessonNotes?.position(views[step], scroller, followingUnit);
   }
 
   function replayGuide(guide) {
