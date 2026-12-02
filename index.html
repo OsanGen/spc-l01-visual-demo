@@ -1163,7 +1163,11 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
 </script><script>(function () {
   'use strict';
 
-  if (/^#(?:static(?:-view)?|read-\d+)$/.test(window.location.hash)) return;
+  const staticRoute = () => /^#(?:static(?:-view)?|read-\d+)$/.test(window.location.hash);
+  if (staticRoute()) {
+    window.addEventListener('hashchange', () => { if (!staticRoute()) window.location.reload(); });
+    return;
+  }
   const root = document.documentElement;
   const views = [...document.querySelectorAll('.frame')];
   const previous = document.getElementById('previous');
@@ -1175,8 +1179,8 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
   const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const past = [];
   const future = [];
-  const linkedFrame = views.findIndex(frame => frame.id && '#' + frame.id === window.location.hash);
-  let step = Math.max(0, linkedFrame);
+  const linkedFrame = () => views.findIndex(frame => frame.id && '#' + frame.id === window.location.hash);
+  let step = Math.max(0, linkedFrame());
   let startUnit = 0;
   let followingUnit = null;
   let scroller;
@@ -1287,6 +1291,16 @@ footer p,.mobile-scope {font-size:.86rem;color:var(--osan-muted)}
   try {
     root.classList.add('presenting');
     present(0, false);
+    window.addEventListener('hashchange', () => {
+      if (staticRoute()) return window.location.reload();
+      const target = window.location.hash ? linkedFrame() : 0;
+      if (target < 0) return;
+      past.length = 0;
+      future.length = 0;
+      step = target;
+      startUnit = 0;
+      present();
+    });
     next.addEventListener('click', forward);
     previous.addEventListener('click', backward);
     [previous, next].forEach(button => button.addEventListener('keydown', preventRepeat));
